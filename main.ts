@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import { sentence } from "./sentence.ts";
+import { SENTENCE } from "./sentence.ts";
 
 const MIN_LENGTH = 1;
 const MAX_LENGTH = 199;
@@ -14,7 +14,7 @@ export function validateEntry(text: string): string {
 }
 
 async function main(): Promise<void> {
-  const text = validateEntry(sentence);
+  const text = validateEntry(SENTENCE);
   const outputPath = process.env.MAKEFUN_OUTPUT || "/output/entry.txt";
   await mkdir(dirname(outputPath), { recursive: true });
   await writeFile(outputPath, `${text}\n`, "utf8");
